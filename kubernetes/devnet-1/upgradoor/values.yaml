@@ -5,7 +5,7 @@ upgradoor:
 
   image:
     repository: ghcr.io/ethpandaops/upgradoor
-    tag: master-latest
+    tag: pq-latest
     pullPolicy: Always
 
   resources:
