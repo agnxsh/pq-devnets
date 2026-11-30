@@ -218,6 +218,8 @@ gen_kubernetes_config_dora_consensus_endpoints_url: "https://raw.githubuserconte
 gen_kubernetes_config_dora_api_secret: "{{ secret_dora_api_key }}"
 # Dora block-arrival views from the per-devnet xatu databases.
 gen_kubernetes_config_dora_xatu_enabled: true
+gen_kubernetes_config_powfaucet_replicas:
+  faucet: 0
 
 # role: ethpandaops.general.xatu_sentry
 xatu_sentry_container_image: "{{ default_tooling_images.xatu_sentry }}"
