@@ -17,7 +17,7 @@ powfaucet:
       memory: 1Gi
 
   ingress:
-    enabled: true
+    enabled: false
 
     className: traefik-devnets
     annotations:
@@ -115,6 +115,7 @@ powfaucet:
   faucetPowDifficulty: 10
 
   faucetAuthenticatoorEnabled: true
+  faucetAuthenticatoorRequireLogin: true
   faucetAuthenticatoorAuthUrl: "https://auth.pq-devnet-1.ethpandaops.io"
   faucetAuthenticatoorExpectedAudience: "pq-devnet-1.ethpandaops.io"
   faucetAuthenticatoorExpectedService: "faucet"
