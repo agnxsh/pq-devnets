@@ -3,6 +3,8 @@
 powfaucet:
   fullnameOverride: powfaucet
 
+  replicas: 0
+
   image:
     repository: pk910/powfaucet
     tag: v2-stable
@@ -17,7 +19,7 @@ powfaucet:
       memory: 1Gi
 
   ingress:
-    enabled: false
+    enabled: true
 
     className: traefik-devnets
     annotations:
