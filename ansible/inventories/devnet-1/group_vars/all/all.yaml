@@ -75,6 +75,7 @@ ethereum_genesis_generator_config_files:
     export FULU_FORK_EPOCH=0
     export GLOAS_FORK_EPOCH=0
     export PQ_FORK_EPOCH=0
+    export GAS_LIMIT_SCHEDULE='[{"epoch": 0, "gas_limit": 200000000}]'
     export AGGREGATION_CUTOFF_BPS=4000
     export AGGREGATE_DUE_BPS_PQ=6000
     export AGGREGATOR_DELAY_BPS=500
