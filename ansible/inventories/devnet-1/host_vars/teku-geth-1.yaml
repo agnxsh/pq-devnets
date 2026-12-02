@@ -20,7 +20,6 @@ xatu_sentry_config: |
           authorization: "Basic {{ (xatu_sentry_config_server_auth_user + ':' + xatu_sentry_config_server_auth_password) | b64encode }}"
 
 # role: ethpandaops.general.teku
-teku_container_image: ethpandaops/teku:pr-11826
 teku_container_env:
   VIRTUAL_HOST: "{{ ethereum_node_beacon_hostname }}"
   VIRTUAL_PORT: "{{ ethereum_node_cl_ports_http_beacon | string }}"
