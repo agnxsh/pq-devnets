@@ -21,6 +21,8 @@ validator_bls_sync_files:
 ethereum_node_cl: lighthouse
 
 # role: ethpandaops.general.xatu_sentry
+xatu_sentry_otlp_metric_name_prefixes:
+  - eth.cl.gossip.
 # There is no `xatu` inventory group, so group_vars/xatu.yaml is not applied.
 # Preserve the effective role config and beacon v0.71.0 default subscriptions,
 # adding the payload topics supported by Lighthouse (including the observer).
@@ -51,7 +53,9 @@ xatu_sentry_config: |
   otlp:
     enabled: true
     metricNamePrefixes:
-      - eth.cl.gossip.
+  {% for prefix in xatu_sentry_otlp_metric_name_prefixes %}
+      - {{ prefix }}
+  {% endfor %}
   outputs:
     - name: grpc
       type: xatu
