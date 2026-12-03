@@ -16,7 +16,7 @@ xatu_sentry_otlp_metric_name_prefixes:
   - brakebear.
 
 # role: ethpandaops.general.brakebear
-brakebear_container_image: ghcr.io/samcm/brakebear:otel-metrics-a3fc737
+brakebear_container_image: ghcr.io/ethpandaops/brakebear:otel-metrics-a3fc737
 brakebear_container_env:
   OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://127.0.0.1:14317
   OTEL_EXPORTER_OTLP_METRICS_PROTOCOL: grpc
