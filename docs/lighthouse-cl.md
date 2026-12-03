@@ -2,10 +2,11 @@
 
 The Lighthouse image at `5a37d8b` contains block/envelope publication, receipt,
 processing and readiness hooks. This configuration enables `cl` on the four
-Lighthouse beacon nodes. The existing bandwidth pilot keeps
-`--telemetry-events=pq,cl,bandwidth` and its 100ms metric interval. Other Lighthouse
-BNs use `pq,cl`; validator clients retain `pq`. The observer's local experiments
-remain enabled separately.
+Lighthouse beacon nodes. All Lighthouse BNs use `--telemetry-events=pq,cl,bandwidth`
+and export OTLP metrics to the local sentry every 1s
+(`lighthouse_otel_metric_export_interval`); the bandwidth pilot on lighthouse-geth-1
+keeps its 100ms interval. Validator clients retain `pq`. The observer's local
+experiments remain enabled separately.
 
 Xatu #1011 supplies the CL tables and #1021 supports wire 0.4. Both must be
 deployed before these senders are enabled. No new Xatu migration, Brakebear
@@ -37,13 +38,13 @@ because the host has validator keys. Leave shared/relay APIs unasserted. Hosts
 without validator duties (including the observer) never receive the attribute
 from this configuration, even if the variable is accidentally inherited.
 
-The common resource expression is also used by the bandwidth pilot so it cannot
-silently discard a verified association. VC resources are unchanged.
+The common resource expression is shared by every Lighthouse BN so the metrics
+exporter cannot silently discard a verified association. VC resources are unchanged.
 
 ## Rollout and checks
 
 Deploy the configuration to a Lighthouse validator BN and observer first. Confirm
-exactly one `--telemetry-events` argument, the preserved OTLP endpoints and pilot
+exactly one `--telemetry-events` argument, the OTLP endpoints and metric
 interval, then inspect the CL events. Expand after collection is healthy.
 
 Start with this bounded population query in the devnet's raw ClickHouse database:

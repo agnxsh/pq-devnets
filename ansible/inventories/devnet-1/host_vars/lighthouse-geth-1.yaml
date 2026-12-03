@@ -1,16 +1,5 @@
 # role: ethpandaops.general.lighthouse
-lighthouse_container_env:
-  VIRTUAL_HOST: "{{ ethereum_node_beacon_hostname }}"
-  VIRTUAL_PORT: "{{ ethereum_node_cl_ports_http_beacon | string }}"
-  LETSENCRYPT_HOST: "{{ ethereum_node_beacon_hostname }}"
-  OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://xatu-sentry:4317
-  OTEL_EXPORTER_OTLP_LOGS_PROTOCOL: grpc
-  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: http://xatu-sentry:4317
-  OTEL_EXPORTER_OTLP_METRICS_PROTOCOL: grpc
-  OTEL_METRIC_EXPORT_INTERVAL: "100"
-  OTEL_RESOURCE_ATTRIBUTES: "{{ lighthouse_cl_resource_attributes }}"
-lighthouse_container_command_extra_args: >-
-  {{ lighthouse_container_command_extra_simple_args | reject('eq', '--telemetry-events=pq,cl') | list + ['--telemetry-events=pq,cl,bandwidth'] }}
+lighthouse_otel_metric_export_interval: "100"
 
 # role: ethpandaops.general.xatu_sentry
 # Brakebear runs in the host network and exports OTLP metrics to this sentry over loopback.
